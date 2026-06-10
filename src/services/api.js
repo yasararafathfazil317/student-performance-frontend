@@ -1,7 +1,21 @@
 import axios from 'axios';
 
+const getBaseURL = () => {
+  const hostname = window.location.hostname;
+  const isLocal = 
+    hostname === 'localhost' || 
+    hostname === '127.0.0.1' || 
+    hostname.startsWith('192.168.') || 
+    hostname.startsWith('10.') || 
+    hostname.startsWith('172.');
+    
+  return isLocal 
+    ? `http://${hostname}:5000` 
+    : 'https://student-performance-backend-2.onrender.com';
+};
+
 const API = axios.create({
-  baseURL: `http://${window.location.hostname}:5000`,
+  baseURL: getBaseURL(),
   headers: {
     'Content-Type': 'application/json'
   }
